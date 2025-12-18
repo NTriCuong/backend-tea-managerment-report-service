@@ -1,0 +1,25 @@
+{
+  "name": "report-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --inspect src/index.js",
+    "start": "node src/index.js"
+  },
+  "author": "nguyễn trí cường",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "datejs": "^1.0.0-rc3",
+    "dayjs": "^1.11.19",
+    "dotenv": "^17.2.3",
+    "express": "^4.22.1",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "mysql2": "^3.15.3",
+    "nodemon": "^3.1.11"
+  }
+}
