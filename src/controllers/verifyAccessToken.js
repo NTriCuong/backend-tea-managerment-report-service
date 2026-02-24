@@ -16,8 +16,15 @@ const verifyAccessToken = (req, res, next) => {
   }
 };
 const requireAdminOrManager = (req, res, next) => {
-  if (req.user?.role !== "Admin" || req.user?.role !== "Quản lý") 
-    return res.status(403).json({ message: "Chỉ admin được phép" });
+  const role = String(req.user?.role || "").trim().toLowerCase();
+
+  const isAdmin = role === "admin";
+  const isManager = role === "quản lý" || role === "quan ly" || role === "manager";
+
+  if (!isAdmin && !isManager) {
+    return res.status(403).json({ message: "Chỉ admin và quản lý được phép" });
+  }
+
   next();
 };
 

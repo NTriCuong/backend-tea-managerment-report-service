@@ -9,7 +9,7 @@ app.use(morgan('combined')) // xử dụng để xem log của resquest HTTP
 app.use(bodyParser.urlencoded({ extended: false })) // Sử dụng body-parser để phân tích cú pháp URL-encoded trong các yêu cầu đến
 app.use(bodyParser.json()) // Sử dụng body-parser để phân tích cú pháp JSON trong các yêu cầu đến
 
-app.use('/report/', router) // sử dụng router sản phẩm với tiền tố là /product
+app.use('/report', router) // sử dụng router sản phẩm với tiền tố là /product
 
 app.listen(3004,()=>{
     console.log('Product service is running on localhost:3004');

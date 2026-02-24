@@ -4,7 +4,7 @@ import {verifyAccessToken, requireAdminOrManager} from '../controllers/verifyAcc
 
 const router = Router();
 
-router.get("/monthly", revenueMonthly);
+router.get("/monthly",verifyAccessToken, requireAdminOrManager, revenueMonthly);
 router.get("/weekly",verifyAccessToken, requireAdminOrManager, revenueWeekly);
 
 export default router;

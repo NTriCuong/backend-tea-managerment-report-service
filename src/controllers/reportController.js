@@ -77,7 +77,6 @@ const pivotByBranch = ({ labels, rows, labelOfRow, branchIdOfRow, valueOfRow, br
   return { data, totals };
 };
 
-// GET /reports/revenue/monthly?last=12 (&branch_id=1 optional)
 const revenueMonthly = async (req, res) => {
   try {
     const last = toInt(req.query.last, 12);
@@ -87,7 +86,6 @@ const revenueMonthly = async (req, res) => {
       return res.status(400).json({ message: "`last` must be between 1 and 24" });
     }
 
-    // range: rolling last months (server time)
     const end = dayjs().endOf("month");
     const start = end.startOf("month").subtract(last - 1, "month");
 
@@ -96,7 +94,6 @@ const revenueMonthly = async (req, res) => {
 
     const rows = await getMonthlyRevenue({ from, to, branchId });
 
-    // branches: mặc định theo các branch_id có trong rows (nếu bạn muốn “tất cả branch”, cần bảng branches riêng)
     const branchIds = branchId
       ? [branchId]
       : Array.from(new Set(rows.map((r) => Number(r.branch_id)))).sort((a, b) => a - b);
@@ -134,7 +131,6 @@ const revenueMonthly = async (req, res) => {
   }
 };
 
-// GET /reports/revenue/weekly?last=8 (&branch_id=1 optional)
 const revenueWeekly = async (req, res) => {
   try {
     const last = toInt(req.query.last, 8);
@@ -144,7 +140,6 @@ const revenueWeekly = async (req, res) => {
       return res.status(400).json({ message: "`last` must be between 1 and 52" });
     }
 
-    // range: rolling iso weeks
     const end = dayjs().endOf("isoWeek");
     const start = end.startOf("isoWeek").subtract(last - 1, "week");
 
@@ -169,7 +164,6 @@ const revenueWeekly = async (req, res) => {
       labels,
       rows,
       labelOfRow: (r) => {
-        // yw: 202501 => "2025-W01"
         const s = String(r.yw);
         const year = s.slice(0, 4);
         const week = s.slice(4).padStart(2, "0");
